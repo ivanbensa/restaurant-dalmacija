@@ -1,18 +1,20 @@
+
 document.addEventListener("DOMContentLoaded", () => {
 
-    // PROMOTION SETTINGS
+    // HOLIDAY CLOSURE SETTINGS
     const promotion = {
         enabled: true,
-        id: "martinstag-2026",
-        image: "images/promotions/martinstag-2026.png",
-        alt: "Martinstag: Gänsekeule 33,50 Euro und Gänsebrust 32,50 Euro mit Rotkohl und Klößen."
+        id: "holiday-closure-2026-v2",
+        image: "images/promotions/Holiday-Closure-at-Restaurant-Dalmacija2.png",
+        alt: "Restaurant Dalmacija: Geschlossen vom 21.12.2026 bis 31.12.2026. Ab 01.01.2027 wieder geöffnet."
     };
 
-    // Check if promotion is enabled
     if (!promotion.enabled) return;
 
     // Show only once per browser session
+    const storageKey = `promotion-seen-${promotion.id}`;
 
+    if (sessionStorage.getItem(storageKey) === "true") return;
 
     // Create Bootstrap modal
     const modalHTML = `
@@ -24,11 +26,10 @@ document.addEventListener("DOMContentLoaded", () => {
             aria-hidden="true"
         >
             <div class="modal-dialog modal-dialog-centered">
-
                 <div class="modal-content">
 
                     <h2 id="promotionTitle" class="visually-hidden">
-                        Aktuelles Angebot – Restaurant Dalmacija
+                        Öffnungszeiten über die Feiertage
                     </h2>
 
                     <button
@@ -39,11 +40,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     ></button>
 
                     <img class="promo-image" alt="">
-                    <img
-    class="promo-date"
-    src="images/promotions/date.png"
-    alt="Vom 11.11.2026 bis 20.12.2026"
->
 
                 </div>
             </div>
@@ -57,19 +53,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     image.alt = promotion.alt;
 
-    // Open only after image is loaded
+    // Open popup when image is loaded
     image.addEventListener("load", () => {
         const modal = new bootstrap.Modal(modalElement);
         modal.show();
+
+        modalElement.addEventListener("shown.bs.modal", () => {
+            sessionStorage.setItem(storageKey, "true");
+        }, { once: true });
+
     }, { once: true });
 
     image.addEventListener("error", () => {
-        console.error("Promotion image could not be loaded.");
+        console.error("Holiday closure image could not be loaded.");
     }, { once: true });
 
     image.src = promotion.image;
-
-    // Remember that the visitor has seen the popup
-
 
 });
