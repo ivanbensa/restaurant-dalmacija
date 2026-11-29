@@ -206,6 +206,22 @@ a { text-underline-offset: .25em; }
     height: auto;
 }
 
+.martinstag-section {
+    padding: 48px 0;
+}
+
+.martinstag-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+/* HERO - Full screen */
+.hero {
+    min-height: calc(100svh - 80px);
+}
+
 
 
 @keyframes fadeOut {
@@ -258,6 +274,12 @@ a { text-underline-offset: .25em; }
     .gallery-preview-wide { height: auto; aspect-ratio: 2.4; }
     .contact-map, .contact-map iframe { min-height: 24rem; }
     .specialties-section::before, .contact-section::before { display: none; }
+
+    .contact-item .opening-hours-row .kitchen-hours {
+        font-size: 0.88rem;
+        margin-top: 10px;
+        padding: 4px 0 4px 10px;
+    }
 }
 @media (max-width: 767.98px) {
     .container { --bs-gutter-x: 2.5rem; }
@@ -298,6 +320,12 @@ a { text-underline-offset: .25em; }
     .contact-map, .contact-map iframe { min-height: 21rem; }
     .footer .row { --bs-gutter-x: 1.5rem; }
     .footer-bottom p { font-size: .68rem; }
+
+    .contact-item .opening-hours-row .kitchen-hours {
+        font-size: 0.82rem;
+        margin-top: 8px;
+        padding: 3px 0 3px 9px;
+    }
 }
 @media (max-width: 419.98px) {
     .hero { min-height: 29rem; }
